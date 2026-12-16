@@ -44,11 +44,18 @@ def init_db():
             db.executemany(
                 "INSERT INTO restaurants(name,location) VALUES(?,?)",
                 [
-                    ("Campus Cafe", "Karunya Campus"),
+                    ("Karunya Food Court", "Karunya Campus"),
                     ("Food Corner", "Coimbatore"),
                     ("Spicy Kitchen", "Coimbatore")
                 ]
             )
+
+        # Update existing restaurant name
+        db.execute("""
+            UPDATE restaurants
+            SET name = ?
+            WHERE name = ?
+        """, ("Karunya Food Court", "Campus Cafe"))
 
 menu = [
     {"name": "Biryani", "price": 150},
@@ -193,6 +200,7 @@ def update(id):
         return redirect("/register")
 
     status = request.form["status"]
+
     if status not in ["Preparing", "Picked Up", "Delivered"]:
         return "Invalid status", 400
 
